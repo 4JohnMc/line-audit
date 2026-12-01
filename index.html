@@ -1085,7 +1085,9 @@ window.addEventListener("pagehide",saveNow);
 render(false);
 persist();
 if("serviceWorker" in navigator){
-  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")r.update();});}).catch(function(){});});
+  var hadCtl=!!navigator.serviceWorker.controller,reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtl&&!reloaded){reloaded=true;location.reload();}});
 }
 window.__TA={stats:stats,reportText:reportText,shortText:shortText,buildPDF:buildPDF,reportHTML:reportHTML,mailtoHref:mailtoHref,smsHref:smsHref,appURL:appURL,store:function(){return store;},ITEMS:ITEMS,TOTAL:TOTAL,compressFile:compressFile,addPhotos:addPhotos,loadPhotosForReport:loadPhotosForReport,auditPhotoCount:auditPhotoCount,photoCount:photoCount,MAX_EDGE:MAX_EDGE};
 })();
