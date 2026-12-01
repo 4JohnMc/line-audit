@@ -68,9 +68,21 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card
 nav.tabs button{border:none;border-radius:0;background:transparent;min-height:62px;font-size:12px;font-weight:600;color:var(--ink3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav.tabs button .ic{font-size:22px;line-height:1}
 nav.tabs button.on{color:var(--acc)}
+
+.note-actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0 6px}
+.photobadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700;background:var(--nabg);color:var(--ink2);vertical-align:middle}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb{position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--nabg)}
+.thumbhit{display:block;width:100%;height:100%;padding:0;min-height:0;border:none;border-radius:0;background:transparent}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .x{position:absolute;top:2px;right:2px;width:28px;height:28px;min-height:28px;padding:0;border-radius:14px;background:#000a;color:#fff;border:none;font-size:18px;line-height:1;font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:80;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.lightbox.hidden{display:none!important}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lightbox .close{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;min-height:44px;min-width:44px;padding:8px 14px;border:none;border-radius:22px;background:#000a;color:#fff}
 @media print{
   body{background:#fff;color:#000;padding:0}
-  nav.tabs,.toast,.banner,.noprint,.chips,.notebtn,header.top .saved{display:none!important}
+  nav.tabs,.toast,.banner,.noprint,.chips,.notebtn,.note-actions,.thumb .x,.lightbox,header.top .saved,input[type=file]{display:none!important}
   header.top{position:static;background:#fff;color:#000;padding:0 0 8px}
   details.sec>summary::before{display:none}
   details.sec,.card{break-inside:avoid;border:1px solid #999}
@@ -79,4 +91,5 @@ nav.tabs button.on{color:var(--acc)}
   .seg{display:flex}
   textarea.note.hidden{display:none!important}
   textarea{border:1px solid #999;background:#fff;color:#000}
+  .thumb{break-inside:avoid;border:1px solid #999}
 }

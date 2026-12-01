@@ -10,3 +10,5 @@ The app uses relative paths, so it works from a subpath like https://USER.github
 
 ## Install on iPhone
 Open the URL in Safari, tap Share, choose Add to Home Screen, tap Add.
+
+Photos on checklist items are stored in IndexedDB on the device (not in localStorage). Rebuild after edits, then bump CACHE in sw.js.
